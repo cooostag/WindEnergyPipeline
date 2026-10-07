@@ -52,6 +52,10 @@ Dec26_Fut_Price = FuturePrices(
 
 
 
+#Adding Jan/Feb/Mar 2027 and Q2/Q3/Q4
+
+
+
 def ForwardCurveConstruction(futures_prices_list: list[FuturePrices]) -> ForwardPriceCurve:
 
     # The list of future prices shares metadata that can be directly passed to the forwardpowercurve object.
