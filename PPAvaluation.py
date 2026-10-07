@@ -68,8 +68,8 @@ def PPA_valuation (PPA_contract: PPA, Asset_generation: pd.DataFrame, Market_pri
     #compute revenue = generation * PPA price
     df ["Revenue"] = 0.25*df["power_output"] * df["PPA_price"] / 1000
 
-    #compute P&L = revenue - (generation * market price)
-    df ["P&L"] = 0.25*(df["PPA_price"] - df["DA_price"]) * df["power_output"] /1000
+    #compute P&L = revenue - (generation * market price) *direction of ppa
+    df ["P&L"] = 0.25*(df["PPA_price"] - df["DA_price"]) * df["power_output"] /1000 * PPA.direction_multiplier
 
     return df
 
