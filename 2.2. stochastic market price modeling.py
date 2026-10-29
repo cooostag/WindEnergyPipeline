@@ -195,6 +195,34 @@ single_scenario_valuation_df["daily energy prod [MWh]"] = (
     / single_scenario_valuation_df.index.days_in_month
 )
 
+single_scenario_valuation_df["PPA price [€/MWh]"] = PPA_contract_2.price_mwh
+single_scenario_valuation_df["Revenue [€]"] = single_scenario_valuation_df["PPA price [€/MWh]"]*single_scenario_valuation_df ["daily energy prod [MWh]"]
+
+
+#now compute realized P&L
+PL_df = pd.DataFrame()
+
+PL_df ["Delivery Month"] = list(generation_literature_hamburg.keys())
+
+#realized PandL = generation till today * (price PPA-price power  month)
+today = pd.Timestamp.today().normalize()
+month_start = today.replace(day=1)
+
+current_month_generation = single_scenario_valuation_df.loc[
+    (single_scenario_valuation_df.index >= month_start) &
+    (single_scenario_valuation_df.index <= today),
+    "daily energy prod [MWh]"
+].sum()
+
 
 print ("t")
+
+#sum generation till today in single scenario valuation
+#want to write a cycle that assigns a value to a new column of the df depending on the monht of todays date
+
+
+
+
+#single_scenario_valuation_df ["P&L"] =  PPA_contract_2.direction_multiplier*(single_scenario_valuation_df["PPA_price [€/MWh]"] - single_scenario_valuation_df["PRICE HERE"]) * single_scenario_valuation_df["power_output"]
+
 
