@@ -57,16 +57,29 @@ def get_hist_hourly_weather(latitude_: float = 0, longitude_ : float = 0, start_
 
 lati_husum= 54.4858
 longi_husum = 9.0524
+lati_cuxhaven = 53.86
+longi_cuxhaven = 8.69
+lati_rostock = 54.09
+longi_rostock= 12.14
 
 start_date__ = date (2024,1,1)
 end_date__= date (2024,2,1)
 
 cache_session = requests_cache.CachedSession(".cache", expire_after=3600)
 session = retry(cache_session, retries=5, backoff_factor=0.2)
-hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
 
-hist_forecast_husum.data.to_csv("husum_hist_forecast.csv")
+#hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
+#hist_forecast_husum.data.to_csv("husum_hist_forecast.csv")
 
+
+hist_forecast_cuxhaven = get_hist_hourly_weather(lati_cuxhaven,longi_cuxhaven, start_date__ , end_date__)
+hist_forecast_cuxhaven.data.to_csv("cuxhaven_hist_forecast.csv")
+
+hist_forecast_rostock = get_hist_hourly_weather(lati_rostock,longi_rostock, start_date__ , end_date__)
+hist_forecast_rostock.data.to_csv("rostock_hist_forecast.csv")
+
+
+print("done")
 #wind historical hourly import works fine
 #saved into a csv, remember to change name if change location!
 #repeat for other 3 locations in Northern Germany
