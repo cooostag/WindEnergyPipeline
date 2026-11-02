@@ -51,7 +51,7 @@ params= {
     "in_Domain" : bidding_zone,
     "out_Domain" : bidding_zone,
     "documentType" : "A44",
-    "securityToken": "***REMOVED***"
+    "securityToken": "***REMOVED***" #DONT PUSH this
 
 }
 base_url= "https://web-api.tp.entsoe.eu/api?"
