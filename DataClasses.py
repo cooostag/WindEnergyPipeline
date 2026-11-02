@@ -17,6 +17,11 @@ class ForecastWeather(Weather):
     forecast_horizon: Optional[int] = None
 
 @dataclass
+class HistWeatherForecast(Weather):
+    forecast_start: Optional[date] = None
+    forecast_end: Optional[date] = None
+
+@dataclass
 class DA_PowerPrices:
     data: pd.DataFrame
     marketarea: Optional [str]
