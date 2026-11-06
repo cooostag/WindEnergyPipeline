@@ -26,7 +26,7 @@ def get_hist_hourly_weather(latitude_: float = 0, longitude_ : float = 0, start_
         "longitude": longitude_,
         "start_date": start_date_,
         "end_date": end_date_,
-        "hourly" : ["wind_speed_100m", "wind_direction_100m"],
+        "hourly" : ["wind_speed_100m", "wind_direction_100m", "shortwave_radiation", "cloud_cover", "temperature_2m"],
 	    "models": "best_match",
         "timeformat" :"unixtime"
     }
@@ -62,21 +62,48 @@ longi_cuxhaven = 8.69
 lati_rostock = 54.09
 longi_rostock= 12.14
 
-start_date__ = date (2024,1,1)
-end_date__= date (2024,2,1)
+#Solar
 
+lati_freiburg = 47.999
+longi_freiburg = 7.842
+
+lati_stutt = 48.775
+longi_stutt= 9.182
+
+#48.137	11.576
+
+lati_muc = 48.137
+longi_muc = 11.576
+
+
+
+
+
+
+start_date__ = date (2024,1,1)
+end_date__= date (2025,10,1)
+
+# a cache session is a temporary phisical save in local memory of an API response
 cache_session = requests_cache.CachedSession(".cache", expire_after=3600)
 session = retry(cache_session, retries=5, backoff_factor=0.2)
 
-#hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
-#hist_forecast_husum.data.to_csv("husum_hist_forecast.csv")
-
+hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
+hist_forecast_husum.data.to_csv("husum_hist_forecast_final.csv")
 
 hist_forecast_cuxhaven = get_hist_hourly_weather(lati_cuxhaven,longi_cuxhaven, start_date__ , end_date__)
-hist_forecast_cuxhaven.data.to_csv("cuxhaven_hist_forecast.csv")
+hist_forecast_cuxhaven.data.to_csv("cuxhaven_hist_forecast_final.csv")
 
 hist_forecast_rostock = get_hist_hourly_weather(lati_rostock,longi_rostock, start_date__ , end_date__)
-hist_forecast_rostock.data.to_csv("rostock_hist_forecast.csv")
+hist_forecast_husum.data.to_csv("rostock_hist_forecast.csv")
+
+#hist_forecast_freiburg = get_hist_hourly_weather(lati_freiburg,longi_freiburg, start_date__ , end_date__)
+#hist_forecast_freiburg.data.to_csv("freiburg_hist_forecast.csv")
+
+#hist_forecast_stutt = get_hist_hourly_weather(lati_stutt,longi_stutt, start_date__ , end_date__)
+#hist_forecast_stutt.data.to_csv("stuttgart_hist_forecast.csv")
+
+#hist_forecast_muc = get_hist_hourly_weather(lati_muc,longi_muc, start_date__ , end_date__)
+#hist_forecast_muc.data.to_csv("muenchen_hist_forecast.csv")
 
 
 print("done")
