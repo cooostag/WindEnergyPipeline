@@ -18,15 +18,31 @@ df = pd.DataFrame()
 # url_ = "https://api.open-meteo.com/v1/forecast?latitude=53.5&longitude=9.9&minutely_15=wind_speed_80m,temperature_2m,precipitation&forecast_minutely_15=192&past_minutely_15=192&timezone=Europe%2FBerlin"
 
 
-def get_hist_hourly_weather(latitude_: float = 0, longitude_ : float = 0, start_date_ :date = None, end_date_ : date = None) -> pd.DataFrame:
+def get_hist_hourly_weather(latitude_: float = 0, longitude_ : float = 0, resolution_: str = "hourly", start_date_ :date = None, end_date_ : date = None, ) -> pd.DataFrame:
     #E:extract
     url = "https://historical-forecast-api.open-meteo.com/v1/forecast"
+
+    RESOLUTIONS = {
+        "hourly": {
+            "key": "hourly",
+            "variables": ["wind_speed_100m", "wind_direction_100m", "shortwave_radiation",
+                          "cloud_cover", "temperature_2m"],
+        },
+        "15min": {
+            "key": "minutely_15",
+            "variables": ["wind_speed_80m", "wind_direction_80m", "shortwave_radiation",
+                          "cloud_cover", "temperature_2m"],
+        },
+    }
+
+    cfg = RESOLUTIONS[resolution_]
+
     params= {
         "latitude" : latitude_,
         "longitude": longitude_,
         "start_date": start_date_,
         "end_date": end_date_,
-        "hourly" : ["wind_speed_100m", "wind_direction_100m", "shortwave_radiation", "cloud_cover", "temperature_2m"],
+        cfg["key"]: cfg["variables"],
 	    "models": "best_match",
         "timeformat" :"unixtime"
     }
@@ -39,7 +55,7 @@ def get_hist_hourly_weather(latitude_: float = 0, longitude_ : float = 0, start_
     data = response.json()
 
     #separate the observables timeseries into a dataframe and set the time as index
-    df=pd.DataFrame(data["hourly"])
+    df=pd.DataFrame(data[cfg["key"]])
 
     df["time"] = pd.to_datetime(df["time"], unit="s", utc=True)
     df = df.set_index("time")
@@ -80,21 +96,34 @@ longi_muc = 11.576
 
 
 
-start_date__ = date (2024,1,1)
-end_date__= date (2025,10,1)
+start_date__ = date (2026,4,1)
+end_date__= date (2026,11,1)
+resolution :str = "15min"
 
 # a cache session is a temporary phisical save in local memory of an API response
 cache_session = requests_cache.CachedSession(".cache", expire_after=3600)
 session = retry(cache_session, retries=5, backoff_factor=0.2)
 
-hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
-hist_forecast_husum.data.to_csv("husum_hist_forecast_final.csv")
+hist_forecast_husum_15min = get_hist_hourly_weather(lati_husum,longi_husum, resolution, start_date__ , end_date__)
+hist_forecast_husum_15min.data.to_csv("husum_hist_forecast_15min_b2.csv")
 
-hist_forecast_cuxhaven = get_hist_hourly_weather(lati_cuxhaven,longi_cuxhaven, start_date__ , end_date__)
-hist_forecast_cuxhaven.data.to_csv("cuxhaven_hist_forecast_final.csv")
+print ("test")
 
-hist_forecast_rostock = get_hist_hourly_weather(lati_rostock,longi_rostock, start_date__ , end_date__)
-hist_forecast_husum.data.to_csv("rostock_hist_forecast.csv")
+hist_forecast_freiburg_15min = get_hist_hourly_weather(lati_freiburg,longi_freiburg, resolution, start_date__ , end_date__)
+hist_forecast_freiburg_15min.data.to_csv("freiburg_hist_forecast_15min_b2.csv")
+
+print ("test")
+
+
+
+#hist_forecast_husum = get_hist_hourly_weather(lati_husum,longi_husum, start_date__ , end_date__)
+#hist_forecast_husum.data.to_csv("husum_hist_forecast_final.csv")
+
+#hist_forecast_cuxhaven = get_hist_hourly_weather(lati_cuxhaven,longi_cuxhaven, start_date__ , end_date__)
+#hist_forecast_cuxhaven.data.to_csv("cuxhaven_hist_forecast_final.csv")
+
+#hist_forecast_rostock = get_hist_hourly_weather(lati_rostock,longi_rostock, start_date__ , end_date__)
+#hist_forecast_rostock.data.to_csv("rostock_hist_forecast.csv")
 
 #hist_forecast_freiburg = get_hist_hourly_weather(lati_freiburg,longi_freiburg, start_date__ , end_date__)
 #hist_forecast_freiburg.data.to_csv("freiburg_hist_forecast.csv")
