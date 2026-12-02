@@ -1,4 +1,32 @@
 .venv/
 __pycache__/
 *.pyc
+
+
+#IDE
 .idea/
+.vscode/
+
+# Cache
+.cache.sqlite
+.ipynb_checkpoints/
+
+# Environment variables / credentials
+.env
+.env.*
+
+# OS
+.DS_Store
+
+# Backup files
+*_backup.csv
+*_backup.parquet
+
+
+# Potentially confidential data
+dayAheadP&L.csv
+
+
+# Python
+*.py[cod]
+*.pkl
