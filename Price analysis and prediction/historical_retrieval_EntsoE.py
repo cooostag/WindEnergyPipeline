@@ -6,13 +6,23 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from datetime import date, datetime, timedelta
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ENTSOE_API_TOKEN = os.getenv("ENTSOE_API_TOKEN")
+
+if not ENTSOE_API_TOKEN:
+    raise RuntimeError("ENTSOE_API_TOKEN is not configured")
+
 start_date_ = str("202610282300")
 # date.today() - timedelta(days=1))
 end_date_ = str("202610292300")
 # date.today()
 bidding_zone = "10Y1001A1001A82H"
 
-def get_historical_DA_prices (start_date, end_date, bidding_zone) :
+def get_historical_DA_prices (start_date, end_date, bidding_zone, api_token ) :
 
 #extract
     params = {
@@ -22,7 +32,9 @@ def get_historical_DA_prices (start_date, end_date, bidding_zone) :
         "in_Domain": bidding_zone,
         "out_Domain": bidding_zone,
         "documentType": "A44",
-        "securityToken": "***REMOVED***"
+        "securityToken": api_token,
+        #remove it here!
+
 
     }
     base_url = "https://web-api.tp.entsoe.eu/api?"
@@ -89,10 +101,10 @@ def get_historical_DA_prices (start_date, end_date, bidding_zone) :
 #for loop over 3 years divided in periods of 3 monhts using the datetime library and transofrming the date into the right str format every time
 #then upload
 
-histo_start_1h = date(year= 2024, month= 1, day = 1)
+histo_start_1h = date(year= 2025, month= 9, day = 1)
 histo_end_1h = date(year= 2025, month= 10, day= 1)
-histo_start_15min = date(year= 2025, month= 10, day= 1)
-histo_end_15min = date(year= 2026, month= 10, day= 29)
+histo_start_15min = date(year= 2025, month= 9, day= 1)
+histo_end_15min = date(year= 2025, month= 10, day= 29)
 
 def generate_chunks(start_date, end_date, months=3):
     start = pd.Timestamp(start_date)
@@ -126,7 +138,7 @@ for start, end in chunks_15min:
     start_histo_date = start.strftime("%Y%m%d") + "2300"
     end_histo_date = end.strftime("%Y%m%d") + "2300"
 
-    data = get_historical_DA_prices(start_histo_date, end_histo_date, bidding_zone)
+    data = get_historical_DA_prices(start_histo_date, end_histo_date, bidding_zone, ENTSOE_API_TOKEN)
     all_prices.append(data)
 
 histo_prices = pd.concat(all_prices, ignore_index=True)

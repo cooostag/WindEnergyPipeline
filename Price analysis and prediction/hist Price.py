@@ -20,6 +20,16 @@ import matplotlib.dates as mdates
 import sys
 from pathlib import Path
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ENTSOE_API_TOKEN = os.getenv("ENTSOE_API_TOKEN")
+
+if not ENTSOE_API_TOKEN:
+    raise RuntimeError("ENTSOE_API_TOKEN is not configured")
+
 # Add the parent directory to Python's module search path
 parent_dir = Path(__file__).resolve().parent.parent
 sys.path.append(str(parent_dir))
@@ -51,7 +61,7 @@ params= {
     "in_Domain" : bidding_zone,
     "out_Domain" : bidding_zone,
     "documentType" : "A44",
-    "securityToken": "***REMOVED***" #DONT PUSH this
+    "securityToken" : ENTSOE_API_TOKEN
 
 }
 base_url= "https://web-api.tp.entsoe.eu/api?"
